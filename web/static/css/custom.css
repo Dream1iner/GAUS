@@ -1,0 +1,231 @@
+/* GAUS Web UI — Custom Styles */
+
+/* Always show page scrollbar track to prevent horizontal content
+   shift when total page height crosses the viewport boundary.       */
+html {
+    overflow-y: scroll;
+}
+
+/* Terminal-style log viewer */
+.log-terminal {
+    background-color: #1a1b26;
+    border: 1px solid #2f3348;
+    border-radius: 0.5rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    height: calc(12 * 1.6em + 2rem);  /* 12 rows at line-height 1.6 + padding */
+    overflow-y: scroll;               /* always reserve scrollbar space (custom webkit scrollbar is non-overlay) */
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.log-terminal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.log-terminal::-webkit-scrollbar-track {
+    background: #1a1b26;
+}
+
+.log-terminal::-webkit-scrollbar-thumb {
+    background: #2f3348;
+    border-radius: 4px;
+}
+
+.log-terminal::-webkit-scrollbar-thumb:hover {
+    background: #3d4260;
+}
+
+/* Log line styling */
+.log-line {
+    white-space: pre-wrap;
+    word-break: break-all;
+    line-height: 1.6;
+}
+
+.log-line .log-timestamp {
+    color: #737aa2;
+    margin-right: 0.5rem;
+}
+
+.log-line .log-level-INFO {
+    color: #9ece6a;
+}
+
+.log-line .log-level-WARNING {
+    color: #e0af68;
+}
+
+.log-line .log-level-ERROR {
+    color: #f7768e;
+}
+
+.log-line .log-level-CRITICAL {
+    color: #f7768e;
+    font-weight: bold;
+}
+
+.log-line .log-level-DEBUG {
+    color: #565f89;
+}
+
+.log-line .log-message {
+    color: #a9b1d6;
+}
+
+/* Action button base */
+.btn-action {
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    transition: all 150ms ease;
+    cursor: pointer;
+    min-width: 10.5rem;
+    text-align: center;
+}
+
+.btn-action:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Pulsing animation for running status */
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.status-running {
+    animation: pulse-dot 1s ease-in-out infinite;
+}
+
+/* Job status badges in the table */
+.job-status-badge {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 9999px;
+}
+
+.job-status-badge[data-status="pending"] {
+    background-color: rgba(96, 165, 250, 0.15);
+    color: #93c5fd;
+}
+
+.job-status-badge[data-status="running"] {
+    background-color: rgba(250, 204, 21, 0.15);
+    color: #fcd34d;
+}
+
+.job-status-badge[data-status="completed"] {
+    background-color: rgba(74, 222, 128, 0.15);
+    color: #86efac;
+}
+
+.job-status-badge[data-status="failed"] {
+    background-color: rgba(248, 113, 113, 0.15);
+    color: #fca5a5;
+}
+
+/* Custom tooltips with 0.2s delay (replaces native title tooltips) */
+.btn-action {
+    position: relative;
+}
+
+.btn-action::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000000;
+    color: #e2e8f0;
+    font-size: 1rem;
+    font-weight: 400;
+    padding: 0.375rem 0.625rem;
+    border-radius: 0.375rem;
+    border: 1px solid #334155;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    transition-delay: 0s;
+    z-index: 50;
+}
+
+.btn-action:hover::after {
+    opacity: 1;
+    transition-delay: 0.2s;
+}
+
+/* Hide tooltip if no data-tooltip attribute */
+.btn-action:not([data-tooltip])::after,
+.btn-action[data-tooltip=""]::after {
+    display: none;
+}
+
+/* Button status indicator dot */
+.btn-status-dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+    background-color: #6b7280; /* gray — default / not yet run */
+}
+
+.btn-status-dot[data-status="running"] {
+    background-color: #facc15; /* yellow */
+    animation: pulse-dot 1s ease-in-out infinite;
+}
+
+.btn-status-dot[data-status="completed"] {
+    background-color: #4ade80; /* green */
+}
+
+.btn-status-dot[data-status="failed"] {
+    background-color: #f87171; /* red */
+}
+
+/* Environment selector buttons */
+.env-selector-btn {
+    opacity: 0.6;
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+
+.env-selector-btn:hover {
+    opacity: 0.85;
+}
+
+.env-selector-btn[data-active="true"] {
+    opacity: 1;
+    box-shadow: 0 0 8px currentColor;
+}
+
+/* Attention pulse on selector buttons before any environment is chosen */
+@keyframes selector-pulse {
+    0%, 100% { opacity: 0.5; box-shadow: 0 0 0 0 currentColor; }
+    50%      { opacity: 0.9; box-shadow: 0 0 12px currentColor; }
+}
+
+.env-selector-btn.needs-attention {
+    animation: selector-pulse 1.5s ease-in-out infinite;
+}
+
+/* Active environment card border highlight */
+.env-card.env-active {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.25);
+}
+
+/* Modal display fix */
+#confirm-modal.active,
+#upgrade-confirm-modal.active,
+#backup-confirm-modal.active {
+    display: flex;
+}

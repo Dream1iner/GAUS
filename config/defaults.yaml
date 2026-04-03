@@ -1,0 +1,32 @@
+# GAUS Default Configuration
+# Override these per-environment in environments.yaml if needed.
+
+# SSH defaults
+ssh:
+  connection_timeout_seconds: 30
+  command_timeout_seconds: 300
+  retry_attempts: 3
+  retry_backoff_base_seconds: 2
+
+# AWS backup defaults
+aws:
+  ami_wait_timeout_seconds: 600
+  snapshot_wait_timeout_seconds: 600
+  rds_snapshot_wait_timeout_seconds: 900
+  backup_tag_prefix: "gaus"
+
+# Upgrade thresholds
+upgrade:
+  min_disk_space_mb: 2048
+  upgrade_jar_filename: "ga_upgrade.jar"
+  service_stop_wait_seconds: 20
+  service_start_wait_seconds: 60
+  upgrade_script_timeout_seconds: 600
+  health_check_retries: 10
+  health_check_interval_seconds: 15
+
+# Logging
+logging:
+  log_dir: "logs"
+  log_level: "INFO"
+  console_colors: true

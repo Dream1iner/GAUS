@@ -1,0 +1,73 @@
+# GoAnywhere Environment Definitions
+# Each environment defines SSH access, AWS resources, and GoAnywhere paths.
+#
+# Required fields are marked with (required).
+# Optional fields can be left empty.
+
+nonprod:
+  description: "GoAnywhere Non-Production Environment"
+  ssh:
+    host: ""                  # (required) IP or hostname, e.g. "10.0.1.100"
+    user: ""                  # (required) SSH user, e.g. "ubuntu"
+    key_path: ""              # (required) path to SSH key
+    port: 22
+  aws:
+    region: ""                # (required) e.g. "us-west-1"
+    ec2_name: ""              # human-readable EC2 name for logs
+    instance_id: ""           # (required) e.g. "i-0123456789abcdef0"
+    ebs_volumes:              # (required) at least one volume
+      - name: ""              # human-readable volume name
+        volume_id: ""         # e.g. "vol-0123456789abcdef0"
+      - name: ""
+        volume_id: ""
+    rds_cluster_identifier: ""   # Aurora cluster ID (leave empty for standard RDS)
+    rds_instance_identifier: ""  # (required) RDS instance ID
+    rds_instance_class: "db.t3.large"
+    mandatory_tags:           # organization-required AWS tags
+      ProductCode: ""
+      InventoryCode: ""
+      Environment: "nonprod"
+  goanywhere:
+    install_dir: ""           # (required) e.g. "/usr/local/HelpSystems/GoAnywhere"
+    upgrade_dir: ""           # (required) e.g. "/usr/local/HelpSystems/GoAnywhere/upgrader"
+    service_script: ""        # (required) e.g. "/usr/local/HelpSystems/GoAnywhere/goanywhere.sh"
+    upgrade_script: ""        # (required) e.g. "/usr/local/HelpSystems/GoAnywhere/upgrader/upgrade.sh"
+    catalina_log: ""          # (required) path to catalina.out
+    workspace_dir: ""         # (required) path to userdata/workspace
+    web_url: ""               # GoAnywhere web UI URL (for reference)
+    api_url: ""               # (required for regress-test) REST API base URL
+    regression_project: ""    # (required for regress-test) 
+    jdbc_driver_version: ""   # expected JDBC driver version, e.g. "12.8.0"
+
+prod:
+  description: "GoAnywhere Production Environment"
+  ssh:
+    host: ""                  # (required)
+    user: ""                  # (required)
+    key_path: ""              # (required)
+    port: 22
+  aws:
+    region: ""                # (required)
+    ec2_name: ""
+    instance_id: ""           # (required)
+    ebs_volumes:
+      - name: ""
+        volume_id: ""         # (required)
+    rds_cluster_identifier: ""
+    rds_instance_identifier: ""  # (required)
+    mandatory_tags:
+      ProductCode: ""
+      InventoryCode: ""
+      Environment: "prod"
+  goanywhere:
+    install_dir: ""           # (required)
+    upgrade_dir: ""           # (required)
+    service_script: ""        # (required)
+    upgrade_script: ""        # (required)
+    catalina_log: ""          # (required)
+    workspace_dir: ""         # (required)
+    web_url: ""
+    api_url: ""               # (required for regress-test)
+    api_domain: ""            # GoAnywhere API domain, e.g. "Prod" (required if multi-domain)
+    regression_project: ""    # (required for regress-test)
+    jdbc_driver_version: ""

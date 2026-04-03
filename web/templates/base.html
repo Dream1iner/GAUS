@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GAUS{% endblock %} — GoAnywhere Upgrade System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/custom.css?v=11">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        terminal: {
+                            bg: '#1a1b26',
+                            text: '#a9b1d6',
+                            green: '#9ece6a',
+                            yellow: '#e0af68',
+                            red: '#f7768e',
+                            blue: '#7aa2f7',
+                            dim: '#565f89',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full bg-gray-900 text-gray-100 flex flex-col min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="flex-shrink-0">
+                        <span class="text-2xl font-bold text-blue-400">GAUS</span>
+                    </div>
+                    <span class="text-gray-400 text-sm hidden sm:block">GoAnywhere Upgrade System ({{ app_version }})</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <p class="text-center text-xs text-gray-500">
+                GAUS v{{ app_version }} — Single-operator local dashboard
+            </p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js?v=8"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
