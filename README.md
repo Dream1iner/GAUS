@@ -20,7 +20,7 @@ The Web UI has **no built-in authentication**. It is designed as a single-operat
 ### 1. Clone and install dependencies
 
 ```bash
-git clone <repo-url> && cd GAUS_public
+git clone https://github.com/Dream1iner/GAUS.git && cd GAUS
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
